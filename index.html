@@ -24,12 +24,13 @@ button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* 지도와 상단 검색 */
-#map{position:fixed;inset:0}
+#map{position:fixed;top:0;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 70px)}
 .top{position:fixed;top:0;left:0;right:0;z-index:10;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;pointer-events:none}
 .top>*{pointer-events:auto}
 .search{display:flex;align-items:center;gap:8px;height:50px;padding:0 6px 0 14px;background:#fff;border-radius:14px;box-shadow:var(--sh)}
 .search svg{flex:none;color:var(--sub)}
 .search input{flex:1;height:100%;border:0;outline:0;background:none;font-size:16px}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .iconbtn{flex:none;width:40px;height:40px;border:0;border-radius:10px;background:none;color:var(--sub);display:grid;place-items:center}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 6px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -44,14 +45,14 @@ button{cursor:pointer}
 .me{width:18px;height:18px;border-radius:50%;background:var(--ac);border:3px solid #fff;box-shadow:0 0 0 7px rgba(31,111,235,.22)}
 
 /* 하단 버튼 */
-.fabs{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:9}
+.fabs{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:9}
 .round{width:50px;height:50px;border:0;border-radius:50%;background:#fff;color:var(--ac);display:grid;place-items:center;box-shadow:var(--sh)}
 .round.busy svg{animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.bottombar{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:9;display:flex;gap:8px}
-.pill{flex:1;height:52px;border:0;border-radius:14px;background:#fff;font-size:16px;font-weight:700;box-shadow:var(--sh)}
-.pill.primary{background:var(--ac);color:#fff}
-.notice{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:8;padding:8px 12px;border-radius:10px;background:rgba(21,24,29,.86);color:#fff;font-size:13px;text-align:center;margin-right:62px}
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;gap:8px;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);background:#fff;border-top:1px solid var(--line)}
+.pill{flex:1;height:50px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:16px;font-weight:700}
+.pill.primary{background:var(--ac);border-color:var(--ac);color:#fff}
+.notice{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:8;padding:8px 12px;border-radius:10px;background:rgba(21,24,29,.86);color:#fff;font-size:13px;text-align:center;margin-right:62px}
 .nokey{position:fixed;inset:0;z-index:1;display:grid;place-items:center;padding:24px;text-align:center;color:var(--sub);font-size:15px}
 .nokey b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
 </style>
@@ -81,7 +82,7 @@ button{cursor:pointer}
 
 <style>
 /* 상세 카드 */
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:78vh;overflow:auto;padding:8px 18px calc(env(safe-area-inset-bottom) + 18px);background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(16,24,40,.16);animation:up .18s ease-out}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:66vh;overflow:auto;padding:8px 18px calc(env(safe-area-inset-bottom) + 18px);background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(16,24,40,.16);animation:up .18s ease-out}
 @keyframes up{from{transform:translateY(24px);opacity:0}}
 .grab{width:40px;height:4px;margin:0 auto 10px;border-radius:2px;background:var(--line)}
 .sh-top{display:flex;gap:8px;align-items:flex-start}
@@ -98,7 +99,14 @@ h2{margin:0;font-size:21px;line-height:1.3;font-weight:800}
 .pc h3{margin:0 0 4px;font-size:13px}
 .pc h3.g{color:#0b7a3b}.pc h3.r{color:#c42b2b}
 .pc p{margin:0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-.meta{margin:0 0 4px;font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+.info{border-top:1px solid var(--line);padding-top:8px}
+.ir{display:flex;align-items:center;gap:8px;min-height:40px;font-size:14px}
+.ic{flex:none;width:30px;height:30px;border-radius:8px;background:var(--soft);display:grid;place-items:center;color:var(--sub)}
+.il{flex:none;width:30px;font-size:13px;font-weight:700;color:var(--sub)}
+.iv{flex:1;overflow-wrap:anywhere;color:var(--ink);text-decoration:none}
+a.iv{color:var(--ac);font-weight:700}
+.mini{flex:none;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13px;font-weight:700}
+.live{margin:4px 0 0;font-size:12px;color:var(--sub)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px;font-weight:700;text-decoration:none;color:var(--ink)}
 .btn.primary{background:var(--ac);border-color:var(--ac);color:#fff}
@@ -150,17 +158,17 @@ form{padding:16px}
 .dlg p{margin:0 0 14px;font-size:16px;white-space:pre-line}
 .dlg input{width:100%;height:48px;margin-bottom:14px;padding:0 12px;border:1px solid var(--line);border-radius:12px;font-size:16px}
 .dlg .acts{justify-content:flex-end;margin:0}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 140px);z-index:60;transform:translateX(-50%);max-width:calc(100% - 32px);padding:10px 16px;border-radius:12px;background:rgba(21,24,29,.92);color:#fff;font-size:14px;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 112px);z-index:60;transform:translateX(-50%);max-width:calc(100% - 32px);padding:10px 16px;border-radius:12px;background:rgba(21,24,29,.92);color:#fff;font-size:14px;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}
 .toast.on{opacity:1}
 
 /* 태블릿, PC */
 @media (min-width:760px){
   .top{right:auto;width:440px}
-  .sheet{left:16px;right:auto;bottom:16px;width:420px;border-radius:20px}
+  .sheet{left:16px;right:auto;bottom:110px;width:420px;max-height:calc(100vh - 220px);border-radius:20px}
   .panel{right:auto;width:440px;box-shadow:6px 0 24px rgba(16,24,40,.12)}
-  .bottombar{left:auto;right:16px;width:360px}
-  .notice{left:auto;right:16px;width:360px;margin-right:0;bottom:calc(env(safe-area-inset-bottom) + 76px)}
-  .fabs{bottom:150px}
+  .bottombar{justify-content:flex-end}
+  .bottombar .pill{flex:0 0 190px}
+  .notice{left:auto;right:16px;width:380px;margin-right:0}
 }
 </style>
 
@@ -364,7 +372,8 @@ function initMap() {
   st.geo = new K.services.Geocoder();
   st.kakao = true;
   $('#nokey').hidden = true;
-  K.event.addListener(st.map, 'click', closeSheet);
+  K.event.addListener(st.map, 'click', () => { closeSheet(); $('#results').hidden = true; $('#q').blur(); });
+  new ResizeObserver(() => { if (!$('#sheet').hidden) fitMap(); }).observe($('#sheet'));
   drawMarkers();
 }
 const pin = c => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="34" height="44" viewBox="0 0 34 44"><path d="M17 42.5S32 28.4 32 17A15 15 0 0 0 2 17c0 11.4 15 25.5 15 25.5z" fill="${c}" stroke="#fff" stroke-width="2.5"/><path d="M10 21v-6.5h3.5a2 2 0 0 1 2 2V19H24v2M10 19h14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`);
@@ -427,7 +436,7 @@ $('#q').addEventListener('input', () => {
   const mine = st.items.filter(x => [x.name, x.region, x.address, x.pros, x.cons, x.author].join(' ').toLowerCase().includes(ql)).slice(0, 8);
   renderResults(mine, st.kakao ? null : undefined);
   if (st.kakao) qTimer = setTimeout(() => st.ps.keywordSearch(q, (data, s) => {
-    if ($('#q').value.trim() !== q) return;
+    if ($('#q').value.trim() !== q || document.activeElement !== $('#q')) return;
     renderResults(mine, s === kakao.maps.services.Status.OK ? data.slice(0, 6) : []);
   }), 350);
 });
@@ -447,7 +456,7 @@ function renderResults(mine, places) {
 }
 $('#results').addEventListener('click', e => {
   const b = e.target.closest('.ri'); if (!b) return;
-  $('#results').hidden = true; $('#q').blur();
+  clearTimeout(qTimer); $('#results').hidden = true; $('#q').blur();
   if (b.dataset.id) return focusItem(b.dataset.id);
   const p = st.places[Number(b.dataset.p)];
   if (p && st.kakao) { closeSheet(); st.map.setLevel(7); st.map.panTo(new kakao.maps.LatLng(Number(p.y), Number(p.x))); }
@@ -480,11 +489,43 @@ function dirUrl(it) {
     ? `https://map.kakao.com/link/to/${encodeURIComponent(it.name.replace(/,/g, ' '))},${it.lat},${it.lng}`
     : `https://map.kakao.com/link/search/${encodeURIComponent(it.address || it.name)}`;
 }
+const ICON = {
+  pin: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  tel: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  cal: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/></svg>'
+};
+const isMobile = () => matchMedia('(max-width:759px)').matches;
+function fitMap() {
+  if (!st.kakao) return;
+  $('#map').style.bottom = (!$('#sheet').hidden && isMobile()) ? $('#sheet').offsetHeight + 'px' : '';
+  st.map.relayout();
+  const it = st.items.find(x => x.id === st.sel);
+  if (it && hasPos(it)) st.map.setCenter(new kakao.maps.LatLng(it.lat, it.lng));
+}
+/* 카카오맵 실시간 정보(주소, 전화) */
+const liveCache = new Map();
+function liveInfo(it) {
+  if (!st.kakao || !it.placeId || !hasPos(it)) return Promise.resolve(null);
+  if (liveCache.has(it.placeId)) return Promise.resolve(liveCache.get(it.placeId));
+  return new Promise(res => {
+    st.ps.keywordSearch(it.name, (data, s) => {
+      const p = s === kakao.maps.services.Status.OK ? data.find(d => String(d.id) === String(it.placeId)) : null;
+      const v = p ? {address: p.road_address_name || p.address_name || '', phone: p.phone || '', url: p.place_url || ''} : null;
+      if (v) liveCache.set(it.placeId, v);
+      res(v);
+    }, {location: new kakao.maps.LatLng(it.lat, it.lng), radius: 3000});
+  });
+}
+function setTel(phone) {
+  const tel = String(phone || '').replace(/[^0-9]/g, '');
+  $('#rTel').hidden = !tel;
+  $('#vTel').textContent = phone || '';
+  $('#vTel').href = tel ? 'tel:' + tel : '#';
+}
 function openSheet(id) {
   const it = st.items.find(x => x.id === id); if (!it) return;
   st.sel = id;
   const d = distOf(it);
-  const tel = String(it.phone || '').replace(/[^0-9]/g, '');
   const url = safeUrl(it.placeUrl);
   $('#sheet').innerHTML = `
     <div class="grab"></div>
@@ -493,22 +534,53 @@ function openSheet(id) {
     <div class="price"><b>${esc(fmtPrice(it.price))}</b>${esc(it.priceNote)}</div>
     <div class="tags">${tags(it)}</div>
     <div class="pc"><div><h3 class="g">장점</h3><p>${esc(it.pros || '-')}</p></div><div><h3 class="r">단점</h3><p>${esc(it.cons || '-')}</p></div></div>
-    <p class="meta">${esc(it.address)}${it.phone ? ' · ' + esc(it.phone) : ''}</p>
-    <p class="meta">마지막 이용 ${esc(it.lastVisit || '-')} · 작성 ${esc(it.author || '-')}</p>
+    <div class="info">
+      <div class="ir"><span class="ic">${ICON.pin}</span><span class="il">주소</span><span class="iv" id="vAddr">${esc(it.address || '-')}</span><button class="mini" data-act="copy">복사</button></div>
+      <div class="ir" id="rTel"><span class="ic">${ICON.tel}</span><span class="il">전화</span><a class="iv" id="vTel" href="#"></a></div>
+      <div class="ir"><span class="ic">${ICON.cal}</span><span class="il">이용</span><span class="iv">${esc(it.lastVisit || '-')} · 작성 ${esc(it.author || '-')}</span></div>
+      <p class="live" id="vLive" ${st.kakao && it.placeId ? '' : 'hidden'}>카카오맵 최신 정보 확인 중…</p>
+    </div>
     <div class="acts">
       <a class="btn primary" href="${esc(dirUrl(it))}" target="_blank" rel="noopener">길찾기</a>
-      ${tel ? `<a class="btn" href="tel:${esc(tel)}">전화</a>` : ''}
       ${url ? `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">카카오맵 정보</a>` : ''}
       <button class="btn" data-act="edit">수정</button>
       <button class="btn ghost" data-act="del">삭제</button>
     </div>`;
+  setTel(it.phone);
   $('#sheet').hidden = false;
+  requestAnimationFrame(fitMap);
+  liveInfo(it).then(v => {
+    if (st.sel !== it.id || $('#sheet').hidden) return;
+    const live = $('#vLive');
+    if (v) {
+      if (v.address) $('#vAddr').textContent = v.address;
+      setTel(v.phone || it.phone);
+      live.textContent = '주소, 전화: 카카오맵 실시간 정보';
+    } else {
+      live.textContent = '카카오맵에서 찾지 못해 등록 당시 정보를 표시합니다';
+    }
+  });
 }
-function closeSheet() { $('#sheet').hidden = true; st.sel = null; }
+function closeSheet() {
+  const was = !$('#sheet').hidden;
+  $('#sheet').hidden = true; st.sel = null;
+  if (was && st.kakao) { $('#map').style.bottom = ''; st.map.relayout(); }
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+    ta.remove(); return ok;
+  }
+}
 $('#sheet').addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const it = st.items.find(x => x.id === st.sel); if (!it) return;
   if (b.dataset.act === 'close') closeSheet();
+  if (b.dataset.act === 'copy') { const t = $('#vAddr').textContent.trim(); if (t && t !== '-') toast(await copyText(t) ? '주소를 복사했습니다' : '복사하지 못했습니다. 주소를 길게 눌러 복사해 주세요'); return; }
   if (b.dataset.act === 'edit') openForm(it);
   if (b.dataset.act === 'del') {
     if (!(await ask(`'${it.name}'을(를) 목록에서 삭제할까요?\n(구글시트에는 삭제 표시로 남아 복구할 수 있습니다)`, {ok: '삭제'}))) return;
