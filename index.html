@@ -227,8 +227,8 @@ form{padding:16px}
 {
 /* ===== 설정: 아래 두 값만 채우면 됩니다 ===== */
 const CONFIG = {
-  KAKAO_KEY: '889a18c9648a7cecd748c1a940d6c89c',  // 카카오 디벨로퍼스 > 심리스 출장 숙소지도 > 플랫폼 키 > JavaScript 키
-  API_URL: ''     // 구글 Apps Script 웹 앱 URL (비워두면 데모 모드: 이 기기에만 저장)
+  KAKAO_KEY: '889a18c9648a7cecd748c1a940d6c89c',  // 카카오 디벨로퍼스 > 앱 > 플랫폼 키 > JavaScript 키
+  API_URL: 'https://script.google.com/macros/s/AKfycbxkiKZgNZCib8dN1vPVEBl9pnYyfDbhZNlIA5K3lGKaAH0eH8HJ2iGhCos31krOBVzkuQ/exec'     // 구글 Apps Script 웹 앱 URL (비워두면 데모 모드: 이 기기에만 저장)
 };
 /* ========================================== */
 
@@ -350,7 +350,7 @@ function loadKakao() {
   const s = document.createElement('script');
   s.src = 'https://dapi.kakao.com/v2/maps/sdk.js?appkey=' + encodeURIComponent(CONFIG.KAKAO_KEY) + '&libraries=services,clusterer&autoload=false';
   s.onload = () => { try { kakao.maps.load(initMap); } catch (e) { noKey('지도를 불러오지 못했습니다. 카카오 키와 등록 도메인을 확인해 주세요.'); } };
-  s.onerror = () => noKey('지도를 불러오지 못했습니다. 인터넷 연결이나 카카오 키, 등록 도메인을 확인해 주세요.');
+  s.onerror = () => noKey('지도를 불러오지 못했습니다. 인터넷 연결이나 카카오 키를 확인해 주세요.');
   document.head.appendChild(s);
 }
 function initMap() {
@@ -593,7 +593,7 @@ function openForm(it) {
 }
 function placeSearch() {
   const q = $('#pq').value.trim(); if (!q) return;
-  if (!st.kakao) { $('#pRes').innerHTML = '<div class="re">지도가 연결된 뒤 검색할 수 있습니다. 아래 직접 입력을 이용해 주세요.</div>'; return; }
+  if (!st.kakao) { $('#pRes').innerHTML = '<div class="re">지도 키를 설정한 뒤 검색할 수 있습니다. 아래 직접 입력을 이용해 주세요.</div>'; return; }
   $('#pRes').innerHTML = '<div class="re">검색 중…</div>';
   st.ps.keywordSearch(q, (data, s) => {
     if (s !== kakao.maps.services.Status.OK) { $('#pRes').innerHTML = '<div class="re">결과가 없습니다. 지역명을 붙여 다시 검색하거나 직접 입력해 주세요.</div>'; return; }
